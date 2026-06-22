@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - LuxeStep</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .cart-page {
+            margin-top: 80px;
+            padding: var(--spacing-xl) 0;
+            min-height: 70vh;
+        }
+        
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: var(--spacing-xl);
+        }
+        
+        .cart-items {
+            background: var(--white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cart-item-meta {
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius-sm);
+            padding: 0.25rem;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: var(--light-gray);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+        
+        .quantity-btn:hover {
+            background: var(--primary-purple);
+            color: var(--white);
+        }
+        
+        .quantity-value {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .remove-btn {
+            color: #ef4444;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: var(--transition-fast);
+        }
+        
+        .remove-btn:hover {
+            color: #dc2626;
+        }
+        
+        .cart-item-price {
+            text-align: right;
+        }
+        
+        .cart-item-price .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+        }
+        
+        .cart-summary {
+            background: var(--white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            padding-bottom: var(--spacing-sm);
+        }
+        
+        .summary-row.total {
+            border-top: 2px solid var(--light-gray);
+            padding-top: var(--spacing-md);
+            margin-top: var(--spacing-md);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: var(--spacing-xl);
+        }
+        
+        .empty-cart-icon {
+            font-size: 5rem;
+            color: var(--light-gray);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+            }
+            
+            .cart-item-price {
+                grid-column: 2;
+                text-align: left;
+                margin-top: var(--spacing-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-logo">LuxeStep</a>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=shoe">Shoes <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=1">Running Shoes</a></li>
+                        <li><a href="products.html?category=2">Basketball</a></li>
+                        <li><a href="products.html?category=3">Lifestyle</a></li>
+                        <li><a href="products.html?category=4">Training</a></li>
+                        <li><a href="products.html?category=5">Skateboarding</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=bag">Bags <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=7">Backpacks</a></li>
+                        <li><a href="products.html?category=8">Travel Bags</a></li>
+                        <li><a href="products.html?category=9">Laptop Bags</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=handbag">Handbags <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=10">Tote Bags</a></li>
+                        <li><a href="products.html?category=11">Shoulder Bags</a></li>
+                        <li><a href="products.html?category=12">Crossbody Bags</a></li>
+                        <li><a href="products.html?category=13">Clutches</a></li>
+                        <li><a href="products.html?category=14">Designer Handbags</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=accessory">Accessories <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=15">Wallets</a></li>
+                        <li><a href="products.html?category=16">Belts</a></li>
+                        <li><a href="products.html?category=17">Sunglasses</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="navbar-icons">
+                <div class="navbar-icon" id="searchIcon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="navbar-icon" id="wishlistIcon">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-badge" id="wishlistBadge">0</span>
+                </div>
+                <div class="navbar-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+                <div class="navbar-icon" id="userIcon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Page -->
+    <section class="cart-page">
+        <div class="container">
+            <h1>Shopping Cart</h1>
+            
+            <div class="cart-container" id="cartContainer">
+                <!-- Cart items will be loaded here -->
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="navbar-logo">LuxeStep</h3>
+                    <p>Your destination for premium sneakers and shoes from the world's top brands.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="products.html">Shop All</a>
+                        <a href="products.html?gender=Men">Men's Shoes</a>
+                        <a href="products.html?gender=Women">Women's Shoes</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <div class="footer-links">
+                        <a href="contact.html">Contact Us</a>
+                        <a href="#">Shipping Info</a>
+                        <a href="#">Returns</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>My Account</h3>
+                    <div class="footer-links">
+                        <a href="profile.html">My Profile</a>
+                        <a href="orders.html">Order History</a>
+                        <a href="wishlist.html">Wishlist</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 LuxeStep. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!luxestep.isLoggedIn()) {
+                luxestep.showToast('Please login to view your cart', 'error');
+                setTimeout(() => window.location.href = 'login.html', 1500);
+                return;
+            }
+            
+            loadCart();
+            updateWishlistBadge();
+        });
+        
+        async function loadCart() {
+            try {
+                const data = await luxestep.apiRequest('/cart');
+                
+                const container = document.getElementById('cartContainer');
+                
+                if (data.success && data.cart.items && data.cart.items.length > 0) {
+                    renderCart(data.cart);
+                } else {
+                    renderEmptyCart();
+                }
+            } catch (error) {
+                console.error('Error loading cart:', error);
+                luxestep.showToast('Error loading cart', 'error');
+            }
+        }
+        
+        function renderCart(cart) {
+            const container = document.getElementById('cartContainer');
+            
+            const itemsHTML = cart.items.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        <img src="${item.image || 'https://via.placeholder.com/120?text=No+Image'}" alt="${item.product_name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.product_name}</div>
+                        <div class="cart-item-meta">
+                            ${item.brand_name ? `<span>Brand: ${item.brand_name}</span><br>` : ''}
+                            ${item.size ? `<span>Size: ${item.size}</span><br>` : ''}
+                            ${item.color ? `<span>Color: ${item.color}</span>` : ''}
+                        </div>
+                        <div class="cart-item-actions">
+                            <div class="quantity-control">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <span class="quantity-value">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <button class="remove-btn" onclick="removeItem(${item.id})">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                    <div class="cart-item-price">
+                        <div class="price">${luxestep.formatCurrency(item.price * item.quantity)}</div>
+                        <div style="font-size: 0.9rem; color: var(--medium-gray);">
+                            ${luxestep.formatCurrency(item.price)} each
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            const shippingFee = cart.total > 5000 ? 0 : 350;
+            const finalTotal = cart.total + shippingFee;
+            
+            container.innerHTML = `
+                <div class="cart-items">
+                    <h2>Cart Items (${cart.items.length})</h2>
+                    ${itemsHTML}
+                </div>
+                
+                <div class="cart-summary">
+                    <h2>Order Summary</h2>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>${luxestep.formatCurrency(cart.total)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span>${shippingFee === 0 ? 'FREE' : luxestep.formatCurrency(shippingFee)}</span>
+                    </div>
+                    ${cart.total > 5000 ? '' : '<p style="font-size: 0.85rem; color: var(--medium-gray); margin: 0.5rem 0;">Free shipping on orders over Rs. 5,000</p>'}
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span>${luxestep.formatCurrency(finalTotal)}</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="proceedToCheckout()" style="width: 100%; margin-top: var(--spacing-md);">
+                        Proceed to Checkout
+                    </button>
+                    <a href="products.html" class="btn btn-outline" style="width: 100%; margin-top: var(--spacing-sm); display: block; text-align: center;">
+                        Continue Shopping
+                    </a>
+                </div>
+            `;
+        }
+        
+        function renderEmptyCart() {
+            const container = document.getElementById('cartContainer');
+            container.innerHTML = `
+                <div class="empty-cart" style="grid-column: 1 / -1;">
+                    <div class="empty-cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h2>Your cart is empty</h2>
+                    <p>Add some products to get started!</p>
+                    <a href="products.html" class="btn btn-primary" style="margin-top: var(--spacing-md);">
+                        Shop Now
+                    </a>
+                </div>
+            `;
+        }
+        
+        async function updateQuantity(itemId, newQuantity) {
+            if (newQuantity < 1) {
+                removeItem(itemId);
+                return;
+            }
+            
+            try {
+                luxestep.showLoading();
+                await luxestep.apiRequest(`/cart/${itemId}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ quantity: newQuantity })
+                });
+                luxestep.hideLoading();
+                luxestep.showToast('Cart updated', 'success');
+                loadCart();
+                luxestep.updateCartBadge();
+            } catch (error) {
+                luxestep.hideLoading();
+                luxestep.showToast(error.message || 'Error updating cart', 'error');
+            }
+        }
+        
+        async function removeItem(itemId) {
+            if (!confirm('Remove this item from cart?')) return;
+            
+            try {
+                luxestep.showLoading();
+                await luxestep.apiRequest(`/cart/${itemId}`, {
+                    method: 'DELETE'
+                });
+                luxestep.hideLoading();
+                luxestep.showToast('Item removed from cart', 'success');
+                loadCart();
+                luxestep.updateCartBadge();
+            } catch (error) {
+                luxestep.hideLoading();
+                luxestep.showToast(error.message || 'Error removing item', 'error');
+            }
+        }
+        
+        function proceedToCheckout() {
+            luxestep.showToast('Checkout page coming soon!', 'info');
+            // window.location.href = 'checkout.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - LuxeStep Admin</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            margin-bottom: 2rem;
+        }
+
+        .admin-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #9B5DE5, #F15BB5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .product-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #9B5DE5;
+            border-bottom: 2px solid #f5f7fa;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #0A0A0A;
+        }
+
+        .form-group label .required {
+            color: #F15BB5;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #E5E5E5;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #9B5DE5;
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .image-upload {
+            border: 2px dashed #9B5DE5;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .image-upload:hover {
+            background: #f5f7fa;
+        }
+
+        .image-upload input[type="file"] {
+            display: none;
+        }
+
+        .image-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .image-preview-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #E5E5E5;
+        }
+
+        .image-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-preview-item .remove-image {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #F15BB5;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dynamic-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dynamic-item {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dynamic-item input {
+            flex: 1;
+        }
+
+        .btn-add-item {
+            background: #9B5DE5;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .btn-remove-item {
+            background: #F15BB5;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f5f7fa;
+        }
+
+        .btn-submit {
+            flex: 1;
+            background: linear-gradient(135deg, #9B5DE5, #F15BB5);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            background: #E5E5E5;
+            color: #0A0A0A;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-logo">LuxeStep Admin</a>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="admin-add-product.html">Add Product</a></li>
+            </ul>
+            
+            <div class="navbar-icons">
+                <div class="navbar-icon" id="userIcon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Container -->
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-plus-circle"></i> Add New Product</h1>
+            <p>Fill in the details below to add a new product to your store</p>
+        </div>
+
+        <form class="product-form" id="productForm">
+            <!-- Basic Information -->
+            <div class="form-section">
+                <h3><i class="fas fa-info-circle"></i> Basic Information</h3>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Product Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required placeholder="e.g., Nike Air Max 270">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Description <span class="required">*</span></label>
+                        <textarea id="description" name="description" required placeholder="Detailed product description..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Brand <span class="required">*</span></label>
+                        <select id="brand_id" name="brand_id" required>
+                            <option value="">Select Brand</option>
+                            <optgroup label="Sportswear">
+                                <option value="1">Nike</option>
+                                <option value="2">Adidas</option>
+                                <option value="3">Puma</option>
+                                <option value="4">New Balance</option>
+                                <option value="5">Converse</option>
+                                <option value="6">Vans</option>
+                                <option value="7">Reebok</option>
+                                <option value="8">Under Armour</option>
+                            </optgroup>
+                            <optgroup label="Luxury Fashion">
+                                <option value="9">Gucci</option>
+                                <option value="10">Louis Vuitton</option>
+                                <option value="11">Charles & Keith</option>
+                                <option value="12">Coach</option>
+                                <option value="13">Michael Kors</option>
+                            </optgroup>
+                            <optgroup label="Fast Fashion">
+                                <option value="14">Zara</option>
+                                <option value="15">H&M</option>
+                                <option value="16">Forever 21</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category <span class="required">*</span></label>
+                        <select id="category_id" name="category_id" required>
+                            <option value="">Select Category</option>
+                            <optgroup label="Shoes">
+                                <option value="1">Running Shoes</option>
+                                <option value="2">Basketball</option>
+                                <option value="3">Lifestyle</option>
+                                <option value="4">Training</option>
+                                <option value="5">Skateboarding</option>
+                                <option value="6">Walking</option>
+                            </optgroup>
+                            <optgroup label="Bags">
+                                <option value="7">Backpacks</option>
+                                <option value="8">Travel Bags</option>
+                                <option value="9">Laptop Bags</option>
+                            </optgroup>
+                            <optgroup label="Handbags">
+                                <option value="10">Tote Bags</option>
+                                <option value="11">Shoulder Bags</option>
+                                <option value="12">Crossbody Bags</option>
+                                <option value="13">Clutches</option>
+                                <option value="14">Designer Handbags</option>
+                            </optgroup>
+                            <optgroup label="Accessories">
+                                <option value="15">Wallets</option>
+                                <option value="16">Belts</option>
+                                <option value="17">Sunglasses</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender <span class="required">*</span></label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Unisex">Unisex</option>
+                            <option value="Men">Men</option>
+                            <option value="Women">Women</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stock Quantity <span class="required">*</span></label>
+                        <input type="number" id="stock_quantity" name="stock_quantity" required min="0" placeholder="50">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing -->
+            <div class="form-section">
+                <h3><i class="fas fa-tag"></i> Pricing</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Regular Price (Rs.) <span class="required">*</span></label>
+                        <input type="number" id="price" name="price" required min="0" step="0.01" placeholder="15999.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Discount Price (Rs.)</label>
+                        <input type="number" id="discount_price" name="discount_price" min="0" step="0.01" placeholder="12999.00">
+                        <div class="help-text">Leave empty if no discount</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Images -->
+            <div class="form-section">
+                <h3><i class="fas fa-images"></i> Product Images</h3>
+                <div class="form-group full-width">
+                    <label>Image URLs (one per line)</label>
+                    <textarea id="images" name="images" rows="4" placeholder="https://example.com/image1.jpg&#10;https://example.com/image2.jpg&#10;https://example.com/image3.jpg"></textarea>
+                    <div class="help-text">Enter image URLs, one per line. First image will be the primary image.</div>
+                </div>
+            </div>
+
+            <!-- Product Features -->
+            <div class="form-section">
+                <h3><i class="fas fa-star"></i> Product Features</h3>
+                <div class="form-group full-width">
+                    <label>Tags</label>
+                    <input type="text" id="tags" name="tags" placeholder="running, cushioning, air max">
+                    <div class="help-text">Comma-separated tags for search and filtering</div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Product Badges</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="is_featured" name="is_featured">
+                            <label for="is_featured">Featured (Show on homepage)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="is_trending" name="is_trending">
+                            <label for="is_trending">Trending</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="is_new_arrival" name="is_new_arrival">
+                            <label for="is_new_arrival">New Arrival</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="window.location.href='products.html'">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-check"></i> Add Product
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Check if user is admin
+        if (!luxestep.isLoggedIn()) {
+            luxestep.showToast('Please login to access admin panel', 'error');
+            setTimeout(() => window.location.href = 'login.html', 1500);
+        } else if (!luxestep.isAdmin()) {
+            luxestep.showToast('Admin access required', 'error');
+            setTimeout(() => window.location.href = 'index.html', 1500);
+        }
+
+        // Handle form submission
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                slug: document.getElementById('name').value.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                description: document.getElementById('description').value,
+                price: parseFloat(document.getElementById('price').value),
+                discount_price: document.getElementById('discount_price').value ? parseFloat(document.getElementById('discount_price').value) : null,
+                brand_id: parseInt(document.getElementById('brand_id').value),
+                category_id: parseInt(document.getElementById('category_id').value),
+                gender: document.getElementById('gender').value,
+                stock_quantity: parseInt(document.getElementById('stock_quantity').value),
+                tags: document.getElementById('tags').value,
+                is_featured: document.getElementById('is_featured').checked ? 1 : 0,
+                is_trending: document.getElementById('is_trending').checked ? 1 : 0,
+                is_new_arrival: document.getElementById('is_new_arrival').checked ? 1 : 0,
+                is_active: 1
+            };
+
+            // Calculate discount percentage
+            if (formData.discount_price && formData.discount_price < formData.price) {
+                formData.discount_percentage = Math.round(((formData.price - formData.discount_price) / formData.price) * 100);
+            }
+
+            // Get image URLs
+            const imagesText = document.getElementById('images').value.trim();
+            const images = imagesText ? imagesText.split('\n').map(url => url.trim()).filter(url => url) : [];
+
+            try {
+                luxestep.showLoading();
+
+                // Create product
+                const response = await luxestep.apiRequest('/products', {
+                    method: 'POST',
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.success) {
+                    const productId = response.product.id;
+
+                    // Add images if provided
+                    if (images.length > 0) {
+                        for (let i = 0; i < images.length; i++) {
+                            await luxestep.apiRequest('/products/' + productId + '/images', {
+                                method: 'POST',
+                                body: JSON.stringify({
+                                    image_url: images[i],
+                                    is_primary: i === 0 ? 1 : 0,
+                                    display_order: i
+                                })
+                            });
+                        }
+                    }
+
+                    luxestep.hideLoading();
+                    luxestep.showToast('Product added successfully!', 'success');
+                    
+                    // Redirect to products page after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = 'products.html';
+                    }, 2000);
+                } else {
+                    throw new Error(response.message || 'Failed to add product');
+                }
+            } catch (error) {
+                luxestep.hideLoading();
+                luxestep.showToast(error.message || 'Failed to add product', 'error');
+                console.error('Error:', error);
+            }
+        });
+
+        // Auto-generate slug from name
+        document.getElementById('name').addEventListener('input', (e) => {
+            const name = e.target.value;
+            const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            // You can display the slug if you add a slug field
+        });
+
+        // Calculate discount percentage automatically
+        document.getElementById('discount_price').addEventListener('input', () => {
+            const price = parseFloat(document.getElementById('price').value) || 0;
+            const discountPrice = parseFloat(document.getElementById('discount_price').value) || 0;
+            
+            if (discountPrice > 0 && discountPrice < price) {
+                const percentage = Math.round(((price - discountPrice) / price) * 100);
+                console.log('Discount:', percentage + '%');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LuxeStep - Premium Multi-Brand Shoe E-Commerce Platform. Shop the latest sneakers and shoes from top brands.">
+    <title>LuxeStep - Premium Sneakers & Shoes</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-logo">LuxeStep</a>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=shoe">Shoes <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=1">Running Shoes</a></li>
+                        <li><a href="products.html?category=2">Basketball</a></li>
+                        <li><a href="products.html?category=3">Lifestyle</a></li>
+                        <li><a href="products.html?category=4">Training</a></li>
+                        <li><a href="products.html?category=5">Skateboarding</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=bag">Bags <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=7">Backpacks</a></li>
+                        <li><a href="products.html?category=8">Travel Bags</a></li>
+                        <li><a href="products.html?category=9">Laptop Bags</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=handbag">Handbags <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=10">Tote Bags</a></li>
+                        <li><a href="products.html?category=11">Shoulder Bags</a></li>
+                        <li><a href="products.html?category=12">Crossbody Bags</a></li>
+                        <li><a href="products.html?category=13">Clutches</a></li>
+                        <li><a href="products.html?category=14">Designer Handbags</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=accessory">Accessories <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=15">Wallets</a></li>
+                        <li><a href="products.html?category=16">Belts</a></li>
+                        <li><a href="products.html?category=17">Sunglasses</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="navbar-icons">
+                <div class="navbar-icon" id="searchIcon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="navbar-icon" id="wishlistIcon">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-badge" id="wishlistBadge">0</span>
+                </div>
+                <div class="navbar-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+                <div class="navbar-icon" id="userIcon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background-image: url('assets/images/sml-hero.png'); background-size: cover; background-position: center; background-repeat: no-repeat; min-height: 100vh; position: relative;">
+        <div class="container" style="position: relative; z-index: 2;">
+            <div class="hero-content" style="justify-content: flex-start; align-items: center; min-height: 100vh; padding: 4rem 0;">
+                <div class="hero-text" style="max-width: 450px; padding: 2rem 0;">
+                    <h1 style="font-size: 3rem; line-height: 1.2; margin-bottom: 1rem;">Step Into <span class="text-gradient">Luxury</span></h1>
+                    <p style="font-size: 1rem; line-height: 1.5; margin-bottom: 2rem; color: #333;">Discover the finest collection of premium sneakers and shoes from world-renowned brands. Elevate your style with LuxeStep.</p>
+                    <div class="hero-buttons">
+                        <a href="products.html" class="btn btn-primary" style="font-size: 0.9rem; padding: 12px 24px;">Shop Now</a>
+                        <a href="products.html?featured=true" class="btn btn-secondary" style="font-size: 0.9rem; padding: 12px 24px;">View Collection</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Brands -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Brands</h2>
+                <p>Shop from the world's most iconic sneaker brands</p>
+            </div>
+            <div class="brands-grid" id="brandsGrid">
+                <!-- Brands will be loaded dynamically -->
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Products -->
+    <section class="section" style="background: #f5f7fa;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trending Now</h2>
+                <p>The hottest sneakers everyone's talking about</p>
+            </div>
+            <div class="products-grid" id="trendingProducts">
+                <!-- Products will be loaded dynamically -->
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="text-center mt-3">
+                <a href="products.html?trending=true" class="btn btn-primary">View All Trending</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>New Arrivals</h2>
+                <p>Fresh drops from your favorite brands</p>
+            </div>
+            <div class="products-grid" id="newArrivals">
+                <!-- Products will be loaded dynamically -->
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="text-center mt-3">
+                <a href="products.html?newArrival=true" class="btn btn-primary">View All New Arrivals</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Shop by Category</h2>
+                <p style="color: rgba(255,255,255,0.9);">Find the perfect shoes for every occasion</p>
+            </div>
+            <div class="brands-grid" id="categoriesGrid">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Collection</h2>
+                <p>Hand-picked premium sneakers just for you</p>
+            </div>
+            <div class="products-grid" id="featuredProducts">
+                <!-- Products will be loaded dynamically -->
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="text-center mt-3">
+                <a href="products.html?featured=true" class="btn btn-primary">View All Featured</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Luxury Handbags Section -->
+    <section class="section" style="background: #f5f7fa;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Luxury Handbags</h2>
+                <p>Premium designer handbags for every occasion</p>
+            </div>
+            <div class="products-grid" id="handbagsGrid">
+                <!-- Handbags will be loaded here -->
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="text-center mt-3">
+                <a href="products.html?type=handbag" class="btn btn-primary">View All Handbags</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Bags Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Premium Bags Collection</h2>
+                <p>Backpacks, travel bags, and more</p>
+            </div>
+            <div class="products-grid" id="bagsGrid">
+                <!-- Bags will be loaded here -->
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="text-center mt-3">
+                <a href="products.html?type=bag" class="btn btn-primary">View All Bags</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fashion Accessories Section -->
+    <section class="section" style="background: #f5f7fa;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fashion Accessories</h2>
+                <p>Complete your look with our premium accessories</p>
+            </div>
+            <div class="products-grid" id="accessoriesGrid">
+                <!-- Accessories will be loaded here -->
+                <div class="loading-spinner"></div>
+            </div>
+            <div class="text-center mt-3">
+                <a href="products.html?type=accessory" class="btn btn-primary">View All Accessories</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section" style="background: var(--dark-gray); color: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Stay Updated</h2>
+                <p style="color: var(--light-gray);">Subscribe to get special offers, free giveaways, and exclusive deals</p>
+            </div>
+            <form class="newsletter-form" id="newsletterForm" style="max-width: 600px; margin: 0 auto;">
+                <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="navbar-logo">LuxeStep</h3>
+                    <p>Your destination for premium sneakers and shoes from the world's top brands.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="products.html">Shop All</a>
+                        <a href="products.html?gender=Men">Men's Shoes</a>
+                        <a href="products.html?gender=Women">Women's Shoes</a>
+                        <a href="products.html?featured=true">Featured</a>
+                        <a href="products.html?newArrival=true">New Arrivals</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <div class="footer-links">
+                        <a href="contact.html">Contact Us</a>
+                        <a href="#">Shipping Info</a>
+                        <a href="#">Returns</a>
+                        <a href="#">Size Guide</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>My Account</h3>
+                    <div class="footer-links">
+                        <a href="profile.html">My Profile</a>
+                        <a href="orders.html">Order History</a>
+                        <a href="wishlist.html">Wishlist</a>
+                        <a href="cart.html">Shopping Cart</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 LuxeStep. All rights reserved. | Designed with ❤️ for sneaker lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script>
+        // Load homepage data
+        document.addEventListener('DOMContentLoaded', () => {
+            loadBrands();
+            loadTrendingProducts();
+            loadNewArrivals();
+            loadFeaturedProducts();
+            loadCategories();
+            loadHandbags();
+            loadBags();
+            loadAccessories();
+            updateCartBadge();
+            updateWishlistBadge();
+        });
+
+        // Load brands
+        async function loadBrands() {
+            try {
+                const response = await fetch(`${API_URL}/products/brands`);
+                const data = await response.json();
+                
+                const brandsGrid = document.getElementById('brandsGrid');
+                if (data.success && data.brands.length > 0) {
+                    brandsGrid.innerHTML = data.brands.slice(0, 6).map(brand => `
+                        <div class="brand-card" onclick="window.location.href='products.html?brand=${brand.slug}'">
+                            <img src="${brand.logo || 'https://via.placeholder.com/150?text=' + brand.name}" alt="${brand.name}">
+                        </div>
+                    `).join('');
+                } else {
+                    brandsGrid.innerHTML = '<p>No brands available</p>';
+                }
+            } catch (error) {
+                console.error('Error loading brands:', error);
+                document.getElementById('brandsGrid').innerHTML = '<p>Error loading brands</p>';
+            }
+        }
+
+        // Load trending products
+        async function loadTrendingProducts() {
+            try {
+                const response = await fetch(`${API_URL}/products?trending=true&limit=4`);
+                const data = await response.json();
+                
+                const container = document.getElementById('trendingProducts');
+                if (data.success && data.products.length > 0) {
+                    container.innerHTML = data.products.map(product => createProductCard(product)).join('');
+                } else {
+                    container.innerHTML = '<p>No trending products available</p>';
+                }
+            } catch (error) {
+                console.error('Error loading trending products:', error);
+                document.getElementById('trendingProducts').innerHTML = '<p>Error loading products</p>';
+            }
+        }
+
+        // Load new arrivals
+        async function loadNewArrivals() {
+            try {
+                const response = await fetch(`${API_URL}/products?newArrival=true&limit=4`);
+                const data = await response.json();
+                
+                const container = document.getElementById('newArrivals');
+                if (data.success && data.products.length > 0) {
+                    container.innerHTML = data.products.map(product => createProductCard(product)).join('');
+                } else {
+                    container.innerHTML = '<p>No new arrivals available</p>';
+                }
+            } catch (error) {
+                console.error('Error loading new arrivals:', error);
+                document.getElementById('newArrivals').innerHTML = '<p>Error loading products</p>';
+            }
+        }
+
+        // Load featured products
+        async function loadFeaturedProducts() {
+            try {
+                const response = await fetch(`${API_URL}/products/featured`);
+                const data = await response.json();
+                
+                const container = document.getElementById('featuredProducts');
+                if (data.success && data.products.length > 0) {
+                    container.innerHTML = data.products.map(product => createProductCard(product)).join('');
+                } else {
+                    container.innerHTML = '<p>No featured products available</p>';
+                }
+            } catch (error) {
+                console.error('Error loading featured products:', error);
+                document.getElementById('featuredProducts').innerHTML = '<p>Error loading products</p>';
+            }
+        }
+
+        // Load categories
+        async function loadCategories() {
+            try {
+                const response = await fetch(`${API_URL}/products/categories`);
+                const data = await response.json();
+                
+                const categoriesGrid = document.getElementById('categoriesGrid');
+                if (data.success && data.categories.length > 0) {
+                    categoriesGrid.innerHTML = data.categories.map(category => `
+                        <div class="brand-card" onclick="window.location.href='products.html?category=${category.slug}'" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+                            <h4 style="color: white;">${category.name}</h4>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        // Newsletter form submission
+        document.getElementById('newsletterForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            
+            showToast('Thank you for subscribing!', 'success');
+            e.target.reset();
+        });
+
+        // Load handbags
+        async function loadHandbags() {
+            try {
+                const response = await fetch(`${API_URL}/products?product_type=handbag&limit=4`);
+                const data = await response.json();
+                
+                const container = document.getElementById('handbagsGrid');
+                if (data.success && data.products && data.products.length > 0) {
+                    container.innerHTML = data.products.map(product => createProductCard(product)).join('');
+                } else {
+                    container.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">No handbags available yet</p>';
+                }
+            } catch (error) {
+                console.error('Error loading handbags:', error);
+                document.getElementById('handbagsGrid').innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Error loading handbags</p>';
+            }
+        }
+
+        // Load bags
+        async function loadBags() {
+            try {
+                const response = await fetch(`${API_URL}/products?product_type=bag&limit=4`);
+                const data = await response.json();
+                
+                const container = document.getElementById('bagsGrid');
+                if (data.success && data.products && data.products.length > 0) {
+                    container.innerHTML = data.products.map(product => createProductCard(product)).join('');
+                } else {
+                    container.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">No bags available yet</p>';
+                }
+            } catch (error) {
+                console.error('Error loading bags:', error);
+                document.getElementById('bagsGrid').innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Error loading bags</p>';
+            }
+        }
+
+        // Load accessories
+        async function loadAccessories() {
+            try {
+                const response = await fetch(`${API_URL}/products?product_type=accessory&limit=4`);
+                const data = await response.json();
+                
+                const container = document.getElementById('accessoriesGrid');
+                if (data.success && data.products && data.products.length > 0) {
+                    container.innerHTML = data.products.map(product => createProductCard(product)).join('');
+                } else {
+                    container.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">No accessories available yet</p>';
+                }
+            } catch (error) {
+                console.error('Error loading accessories:', error);
+                document.getElementById('accessoriesGrid').innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Error loading accessories</p>';
+            }
+        }
+    </script>
+</body>
+</html>

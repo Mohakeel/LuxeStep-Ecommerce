@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist - LuxeStep</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-logo">LuxeStep</a>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=shoe">Shoes <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=1">Running Shoes</a></li>
+                        <li><a href="products.html?category=2">Basketball</a></li>
+                        <li><a href="products.html?category=3">Lifestyle</a></li>
+                        <li><a href="products.html?category=4">Training</a></li>
+                        <li><a href="products.html?category=5">Skateboarding</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=bag">Bags <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=7">Backpacks</a></li>
+                        <li><a href="products.html?category=8">Travel Bags</a></li>
+                        <li><a href="products.html?category=9">Laptop Bags</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=handbag">Handbags <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=10">Tote Bags</a></li>
+                        <li><a href="products.html?category=11">Shoulder Bags</a></li>
+                        <li><a href="products.html?category=12">Crossbody Bags</a></li>
+                        <li><a href="products.html?category=13">Clutches</a></li>
+                        <li><a href="products.html?category=14">Designer Handbags</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=accessory">Accessories <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=15">Wallets</a></li>
+                        <li><a href="products.html?category=16">Belts</a></li>
+                        <li><a href="products.html?category=17">Sunglasses</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="navbar-icons">
+                <div class="navbar-icon" id="searchIcon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="navbar-icon" id="wishlistIcon">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-badge" id="wishlistBadge">0</span>
+                </div>
+                <div class="navbar-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+                <div class="navbar-icon" id="userIcon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Wishlist Page -->
+    <section class="section" style="margin-top: 80px; min-height: 70vh;">
+        <div class="container">
+            <h1>My Wishlist</h1>
+            <p>Your saved products</p>
+            
+            <div class="products-grid" id="wishlistGrid" style="margin-top: var(--spacing-lg);">
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="navbar-logo">LuxeStep</h3>
+                    <p>Your destination for premium sneakers and shoes.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LuxeStep. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadWishlist();
+            updateCartBadge();
+            updateWishlistBadge();
+        });
+        
+        async function loadWishlist() {
+            const wishlist = JSON.parse(localStorage.getItem('luxestep_wishlist') || '[]');
+            const container = document.getElementById('wishlistGrid');
+            
+            if (wishlist.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: var(--spacing-xl);">
+                        <i class="fas fa-heart" style="font-size: 5rem; color: var(--light-gray); margin-bottom: var(--spacing-md);"></i>
+                        <h2>Your wishlist is empty</h2>
+                        <p>Save your favorite products here!</p>
+                        <a href="products.html" class="btn btn-primary" style="margin-top: var(--spacing-md);">Browse Products</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/products`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const wishlistProducts = data.products.filter(p => wishlist.includes(p.id));
+                    
+                    if (wishlistProducts.length > 0) {
+                        container.innerHTML = wishlistProducts.map(product => createProductCard(product)).join('');
+                    } else {
+                        container.innerHTML = '<p style="grid-column: 1 / -1; text-align: center;">No products found in wishlist.</p>';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading wishlist:', error);
+                container.innerHTML = '<p style="grid-column: 1 / -1; text-align: center;">Error loading wishlist.</p>';
+            }
+        }
+    </script>
+</body>
+</html>

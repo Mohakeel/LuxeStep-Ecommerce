@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - LuxeStep</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .products-page {
+            margin-top: 80px;
+            padding: var(--spacing-xl) 0;
+        }
+        
+        .products-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .products-header h1 {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .products-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: var(--spacing-xl);
+        }
+        
+        .filters-sidebar {
+            background: var(--white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+            sticky: top: 100px;
+        }
+        
+        .filter-section {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .filter-section:last-child {
+            border-bottom: none;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--black);
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .filter-option input[type="checkbox"] {
+            cursor: pointer;
+        }
+        
+        .filter-option label {
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .price-inputs {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .price-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius-sm);
+        }
+        
+        .products-content {
+            flex: 1;
+        }
+        
+        .products-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .products-count {
+            font-weight: 500;
+        }
+        
+        .sort-select {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+        
+        .no-products {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--medium-gray);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: var(--spacing-xl);
+        }
+        
+        .pagination button {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--light-gray);
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .pagination button:hover {
+            background: var(--primary-purple);
+            color: var(--white);
+            border-color: var(--primary-purple);
+        }
+        
+        .pagination button.active {
+            background: var(--primary-purple);
+            color: var(--white);
+            border-color: var(--primary-purple);
+        }
+        
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        @media (max-width: 768px) {
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-sidebar {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s ease;
+                overflow-y: auto;
+            }
+            
+            .filters-sidebar.active {
+                left: 0;
+            }
+            
+            .filter-toggle {
+                display: block;
+                margin-bottom: var(--spacing-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-logo">LuxeStep</a>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=shoe">Shoes <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=1">Running Shoes</a></li>
+                        <li><a href="products.html?category=2">Basketball</a></li>
+                        <li><a href="products.html?category=3">Lifestyle</a></li>
+                        <li><a href="products.html?category=4">Training</a></li>
+                        <li><a href="products.html?category=5">Skateboarding</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=bag">Bags <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=7">Backpacks</a></li>
+                        <li><a href="products.html?category=8">Travel Bags</a></li>
+                        <li><a href="products.html?category=9">Laptop Bags</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=handbag">Handbags <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=10">Tote Bags</a></li>
+                        <li><a href="products.html?category=11">Shoulder Bags</a></li>
+                        <li><a href="products.html?category=12">Crossbody Bags</a></li>
+                        <li><a href="products.html?category=13">Clutches</a></li>
+                        <li><a href="products.html?category=14">Designer Handbags</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=accessory">Accessories <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=15">Wallets</a></li>
+                        <li><a href="products.html?category=16">Belts</a></li>
+                        <li><a href="products.html?category=17">Sunglasses</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="navbar-icons">
+                <div class="navbar-icon" id="searchIcon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="navbar-icon" id="wishlistIcon">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-badge" id="wishlistBadge">0</span>
+                </div>
+                <div class="navbar-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+                <div class="navbar-icon" id="userIcon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Products Page -->
+    <section class="products-page">
+        <div class="container">
+            <div class="products-header">
+                <h1 id="pageTitle">All Products</h1>
+                <p>Discover our premium collection of sneakers and shoes</p>
+            </div>
+            
+            <div class="products-container">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar" id="filtersSidebar">
+                    <h3>Filters</h3>
+                    
+                    <!-- Brand Filter -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">Brand</h4>
+                        <div id="brandFilters">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- Category Filter -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">Category</h4>
+                        <div id="categoryFilters">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- Gender Filter -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">Gender</h4>
+                        <div class="filter-option">
+                            <input type="checkbox" id="gender-men" value="Men">
+                            <label for="gender-men">Men</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="gender-women" value="Women">
+                            <label for="gender-women">Women</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="gender-unisex" value="Unisex">
+                            <label for="gender-unisex">Unisex</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="gender-kids" value="Kids">
+                            <label for="gender-kids">Kids</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Price Filter -->
+                    <div class="filter-section">
+                        <h4 class="filter-title">Price Range</h4>
+                        <div class="price-inputs">
+                            <input type="number" id="minPrice" class="price-input" placeholder="Min" min="0">
+                            <span>-</span>
+                            <input type="number" id="maxPrice" class="price-input" placeholder="Max" min="0">
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="applyFilters()" style="width: 100%;">
+                        Apply Filters
+                    </button>
+                    <button class="btn btn-outline" onclick="clearFilters()" style="width: 100%; margin-top: 0.5rem;">
+                        Clear All
+                    </button>
+                </aside>
+                
+                <!-- Products Content -->
+                <div class="products-content">
+                    <!-- Toolbar -->
+                    <div class="products-toolbar">
+                        <div class="products-count">
+                            <span id="productsCount">Loading...</span>
+                        </div>
+                        <div>
+                            <select id="sortSelect" class="sort-select" onchange="applyFilters()">
+                                <option value="newest">Newest First</option>
+                                <option value="price_low">Price: Low to High</option>
+                                <option value="price_high">Price: High to Low</option>
+                                <option value="name_asc">Name: A to Z</option>
+                                <option value="name_desc">Name: Z to A</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Products Grid -->
+                    <div class="products-grid" id="productsGrid">
+                        <div class="loading-spinner"></div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="navbar-logo">LuxeStep</h3>
+                    <p>Your destination for premium sneakers and shoes from the world's top brands.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <a href="products.html">Shop All</a>
+                        <a href="products.html?gender=Men">Men's Shoes</a>
+                        <a href="products.html?gender=Women">Women's Shoes</a>
+                        <a href="products.html?featured=true">Featured</a>
+                        <a href="products.html?newArrival=true">New Arrivals</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <div class="footer-links">
+                        <a href="contact.html">Contact Us</a>
+                        <a href="#">Shipping Info</a>
+                        <a href="#">Returns</a>
+                        <a href="#">Size Guide</a>
+                        <a href="#">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>My Account</h3>
+                    <div class="footer-links">
+                        <a href="profile.html">My Profile</a>
+                        <a href="orders.html">Order History</a>
+                        <a href="wishlist.html">Wishlist</a>
+                        <a href="cart.html">Shopping Cart</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 LuxeStep. All rights reserved. | Designed with ❤️ for sneaker lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script>
+        let currentPage = 1;
+        let currentFilters = {};
+        
+        // Load page on DOM ready
+        document.addEventListener('DOMContentLoaded', () => {
+            loadBrands();
+            loadCategories();
+            parseURLParams();
+            loadProducts();
+            updateCartBadge();
+            updateWishlistBadge();
+        });
+        
+        // Parse URL parameters
+        function parseURLParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // Set page title based on params
+            if (urlParams.get('gender')) {
+                document.getElementById('pageTitle').textContent = `${urlParams.get('gender')}'s Shoes`;
+                document.getElementById(`gender-${urlParams.get('gender').toLowerCase()}`).checked = true;
+            } else if (urlParams.get('brand')) {
+                document.getElementById('pageTitle').textContent = `${urlParams.get('brand')} Shoes`;
+            } else if (urlParams.get('category')) {
+                document.getElementById('pageTitle').textContent = urlParams.get('category').replace('-', ' ');
+            } else if (urlParams.get('featured') === 'true') {
+                document.getElementById('pageTitle').textContent = 'Featured Products';
+            } else if (urlParams.get('trending') === 'true') {
+                document.getElementById('pageTitle').textContent = 'Trending Now';
+            } else if (urlParams.get('newArrival') === 'true') {
+                document.getElementById('pageTitle').textContent = 'New Arrivals';
+            } else if (urlParams.get('search')) {
+                document.getElementById('pageTitle').textContent = `Search: ${urlParams.get('search')}`;
+            }
+            
+            // Build filters from URL
+            currentFilters = {
+                gender: urlParams.get('gender'),
+                brand: urlParams.get('brand'),
+                category: urlParams.get('category'),
+                featured: urlParams.get('featured'),
+                trending: urlParams.get('trending'),
+                newArrival: urlParams.get('newArrival'),
+                search: urlParams.get('search'),
+                page: urlParams.get('page') || 1
+            };
+        }
+        
+        // Load brands for filter
+        async function loadBrands() {
+            try {
+                const response = await fetch(`${API_URL}/products/brands`);
+                const data = await response.json();
+                
+                const container = document.getElementById('brandFilters');
+                if (data.success && data.brands.length > 0) {
+                    container.innerHTML = data.brands.map(brand => `
+                        <div class="filter-option">
+                            <input type="checkbox" id="brand-${brand.slug}" value="${brand.slug}" ${currentFilters.brand === brand.slug ? 'checked' : ''}>
+                            <label for="brand-${brand.slug}">${brand.name}</label>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading brands:', error);
+            }
+        }
+        
+        // Load categories for filter
+        async function loadCategories() {
+            try {
+                const response = await fetch(`${API_URL}/products/categories`);
+                const data = await response.json();
+                
+                const container = document.getElementById('categoryFilters');
+                if (data.success && data.categories.length > 0) {
+                    container.innerHTML = data.categories.map(category => `
+                        <div class="filter-option">
+                            <input type="checkbox" id="category-${category.slug}" value="${category.slug}" ${currentFilters.category === category.slug ? 'checked' : ''}>
+                            <label for="category-${category.slug}">${category.name}</label>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+        
+        // Load products
+        async function loadProducts() {
+            try {
+                showLoading();
+                
+                // Build query string
+                const params = new URLSearchParams();
+                params.append('page', currentPage);
+                params.append('limit', 12);
+                
+                // Add filters
+                if (currentFilters.gender) params.append('gender', currentFilters.gender);
+                if (currentFilters.brand) params.append('brand', currentFilters.brand);
+                if (currentFilters.category) params.append('category', currentFilters.category);
+                if (currentFilters.featured) params.append('featured', currentFilters.featured);
+                if (currentFilters.trending) params.append('trending', currentFilters.trending);
+                if (currentFilters.newArrival) params.append('newArrival', currentFilters.newArrival);
+                if (currentFilters.search) params.append('search', currentFilters.search);
+                if (currentFilters.minPrice) params.append('minPrice', currentFilters.minPrice);
+                if (currentFilters.maxPrice) params.append('maxPrice', currentFilters.maxPrice);
+                
+                const sort = document.getElementById('sortSelect').value;
+                params.append('sort', sort);
+                
+                const response = await fetch(`${API_URL}/products?${params.toString()}`);
+                const data = await response.json();
+                
+                hideLoading();
+                
+                const container = document.getElementById('productsGrid');
+                if (data.success && data.products.length > 0) {
+                    container.innerHTML = data.products.map(product => createProductCard(product)).join('');
+                    
+                    // Update count
+                    document.getElementById('productsCount').textContent = `${data.total} Products Found`;
+                    
+                    // Update pagination
+                    renderPagination(data.page, data.totalPages);
+                } else {
+                    container.innerHTML = '<div class="no-products"><p>No products found. Try adjusting your filters.</p></div>';
+                    document.getElementById('productsCount').textContent = '0 Products Found';
+                }
+            } catch (error) {
+                hideLoading();
+                console.error('Error loading products:', error);
+                document.getElementById('productsGrid').innerHTML = '<div class="no-products"><p>Error loading products. Please try again.</p></div>';
+            }
+        }
+        
+        // Apply filters
+        function applyFilters() {
+            currentPage = 1;
+            
+            // Get selected brands
+            const selectedBrands = Array.from(document.querySelectorAll('#brandFilters input:checked')).map(cb => cb.value);
+            currentFilters.brand = selectedBrands.length > 0 ? selectedBrands[0] : null;
+            
+            // Get selected categories
+            const selectedCategories = Array.from(document.querySelectorAll('#categoryFilters input:checked')).map(cb => cb.value);
+            currentFilters.category = selectedCategories.length > 0 ? selectedCategories[0] : null;
+            
+            // Get selected genders
+            const selectedGenders = Array.from(document.querySelectorAll('[id^="gender-"]:checked')).map(cb => cb.value);
+            currentFilters.gender = selectedGenders.length > 0 ? selectedGenders[0] : null;
+            
+            // Get price range
+            currentFilters.minPrice = document.getElementById('minPrice').value || null;
+            currentFilters.maxPrice = document.getElementById('maxPrice').value || null;
+            
+            loadProducts();
+        }
+        
+        // Clear filters
+        function clearFilters() {
+            // Uncheck all checkboxes
+            document.querySelectorAll('.filter-option input[type="checkbox"]').forEach(cb => cb.checked = false);
+            
+            // Clear price inputs
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            
+            // Reset filters
+            currentFilters = {};
+            currentPage = 1;
+            
+            // Reset sort
+            document.getElementById('sortSelect').value = 'newest';
+            
+            // Reload products
+            loadProducts();
+        }
+        
+        // Render pagination
+        function renderPagination(currentPage, totalPages) {
+            const container = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            
+            // Previous button
+            html += `<button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                <i class="fas fa-chevron-left"></i>
+            </button>`;
+            
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    html += `<button onclick="changePage(${i})" class="${i === currentPage ? 'active' : ''}">${i}</button>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    html += `<button disabled>...</button>`;
+                }
+            }
+            
+            // Next button
+            html += `<button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                <i class="fas fa-chevron-right"></i>
+            </button>`;
+            
+            container.innerHTML = html;
+        }
+        
+        // Change page
+        function changePage(page) {
+            currentPage = page;
+            loadProducts();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

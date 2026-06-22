@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - LuxeStep</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .product-details-page {
+            margin-top: 80px;
+            padding: var(--spacing-xl) 0;
+            min-height: calc(100vh - 80px);
+        }
+
+        .product-details-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .breadcrumb {
+            margin-bottom: var(--spacing-lg);
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        .breadcrumb a {
+            color: var(--primary-purple);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .product-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .product-images {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .main-image {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: var(--spacing-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+
+        .main-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .image-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-sm);
+        }
+        .thumbnail {
+            aspect-ratio: 1;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color var(--transition-fast);
+        }
+
+        .thumbnail.active {
+            border-color: var(--primary-purple);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.2;
+        }
+
+        .product-brand {
+            font-size: 1.1rem;
+            color: var(--primary-purple);
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 0.2rem;
+        }
+
+        .rating-stars i {
+            color: #ffd700;
+        }
+
+        .rating-text {
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .current-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .original-price {
+            font-size: 1.5rem;
+            color: var(--medium-gray);
+            text-decoration: line-through;
+            margin-left: var(--spacing-sm);
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: var(--pink-accent);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: var(--spacing-sm);
+        }
+        .stock-status {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-sm) 0;
+        }
+
+        .stock-icon {
+            font-size: 1.2rem;
+        }
+
+        .stock-text {
+            font-weight: 600;
+        }
+
+        .in-stock {
+            color: #28a745;
+        }
+
+        .low-stock {
+            color: #ffc107;
+        }
+
+        .out-of-stock {
+            color: #dc3545;
+        }
+
+        .product-options {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .option-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .option-label {
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            display: block;
+        }
+
+        .size-options,
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .size-option,
+        .color-option {
+            padding: 0.8rem 1.2rem;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-weight: 500;
+        }
+
+        .size-option:hover,
+        .color-option:hover {
+            border-color: var(--primary-purple);
+        }
+
+        .size-option.selected,
+        .color-option.selected {
+            border-color: var(--primary-purple);
+            background: var(--primary-purple);
+            color: var(--white);
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+        .quantity-label {
+            font-weight: 600;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            background: var(--white);
+            border: none;
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background var(--transition-fast);
+        }
+
+        .quantity-btn:hover {
+            background: var(--light-gray);
+        }
+
+        .quantity-input {
+            border: none;
+            padding: 0.8rem;
+            text-align: center;
+            width: 60px;
+            font-weight: 600;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .btn-add-to-cart {
+            flex: 2;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+        }
+
+        .btn-add-to-cart:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-add-to-cart:disabled {
+            background: var(--medium-gray);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-wishlist {
+            flex: 0;
+            background: var(--white);
+            color: var(--primary-purple);
+            border: 2px solid var(--primary-purple);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .btn-wishlist:hover {
+            background: var(--primary-purple);
+            color: var(--white);
+        }
+        .product-description {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .description-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            color: var(--black);
+        }
+
+        .description-text {
+            line-height: 1.8;
+            color: var(--medium-gray);
+        }
+
+        .product-tabs {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .tab-buttons {
+            display: flex;
+            border-bottom: 2px solid var(--light-gray);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--medium-gray);
+            transition: all var(--transition-fast);
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-button.active {
+            color: var(--primary-purple);
+            border-bottom-color: var(--primary-purple);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .related-products {
+            margin-top: var(--spacing-xl);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .loading-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 50vh;
+        }
+
+        .error-container {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--medium-gray);
+        }
+
+        @media (max-width: 768px) {
+            .product-main {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+
+            .product-title {
+                font-size: 2rem;
+            }
+
+            .current-price {
+                font-size: 1.8rem;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .image-thumbnails {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .tab-buttons {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-logo">LuxeStep</a>
+            
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=shoe">Shoes <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=1">Running Shoes</a></li>
+                        <li><a href="products.html?category=2">Basketball</a></li>
+                        <li><a href="products.html?category=3">Lifestyle</a></li>
+                        <li><a href="products.html?category=4">Training</a></li>
+                        <li><a href="products.html?category=5">Skateboarding</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=bag">Bags <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=7">Backpacks</a></li>
+                        <li><a href="products.html?category=8">Travel Bags</a></li>
+                        <li><a href="products.html?category=9">Laptop Bags</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=handbag">Handbags <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=10">Tote Bags</a></li>
+                        <li><a href="products.html?category=11">Shoulder Bags</a></li>
+                        <li><a href="products.html?category=12">Crossbody Bags</a></li>
+                        <li><a href="products.html?category=13">Clutches</a></li>
+                        <li><a href="products.html?category=14">Designer Handbags</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="products.html?type=accessory">Accessories <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="products.html?category=15">Wallets</a></li>
+                        <li><a href="products.html?category=16">Belts</a></li>
+                        <li><a href="products.html?category=17">Sunglasses</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="navbar-icons">
+                <div class="navbar-icon" id="searchIcon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="navbar-icon" id="wishlistIcon">
+                    <i class="fas fa-heart"></i>
+                    <span class="cart-badge" id="wishlistBadge">0</span>
+                </div>
+                <div class="navbar-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+                <div class="navbar-icon" id="userIcon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Product Details Page -->
+    <main class="product-details-page">
+        <div class="product-details-container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" id="breadcrumb">
+                <a href="index.html">Home</a> > 
+                <a href="products.html">Products</a> > 
+                <span id="breadcrumbProduct">Loading...</span>
+            </nav>
+
+            <!-- Loading State -->
+            <div class="loading-container" id="loadingContainer">
+                <div class="loading-spinner"></div>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-container" id="errorContainer" style="display: none;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 1rem; color: #dc3545;"></i>
+                <h3>Product Not Found</h3>
+                <p>The product you're looking for could not be found.</p>
+                <a href="products.html" class="btn btn-primary">Browse Products</a>
+            </div>
+
+            <!-- Product Content -->
+            <div class="product-content" id="productContent" style="display: none;">
+                <!-- Main Product Section -->
+                <section class="product-main">
+                    <!-- Product Images -->
+                    <div class="product-images">
+                        <div class="main-image" id="mainImage">
+                            <img src="" alt="" id="mainImageImg">
+                        </div>
+                        <div class="image-thumbnails" id="imageThumbnails">
+                            <!-- Thumbnails will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Product Information -->
+                    <div class="product-info">
+                        <div class="product-brand" id="productBrand"></div>
+                        <h1 class="product-title" id="productTitle"></h1>
+                        
+                        <div class="product-rating" id="productRating">
+                            <div class="rating-stars" id="ratingStars"></div>
+                            <span class="rating-text" id="ratingText">(0 reviews)</span>
+                        </div>
+
+                        <div class="product-price" id="productPrice">
+                            <!-- Price will be loaded here -->
+                        </div>
+
+                        <div class="stock-status" id="stockStatus">
+                            <!-- Stock status will be loaded here -->
+                        </div>
+
+                        <!-- Product Options -->
+                        <div class="product-options" id="productOptions">
+                            <!-- Size selection -->
+                            <div class="option-group" id="sizeGroup" style="display: none;">
+                                <label class="option-label">Size</label>
+                                <div class="size-options" id="sizeOptions"></div>
+                            </div>
+
+                            <!-- Color selection -->
+                            <div class="option-group" id="colorGroup" style="display: none;">
+                                <label class="option-label">Color</label>
+                                <div class="color-options" id="colorOptions"></div>
+                            </div>
+                        </div>
+
+                        <!-- Quantity Selector -->
+                        <div class="quantity-selector">
+                            <span class="quantity-label">Quantity:</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" id="decreaseQty">-</button>
+                                <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" max="10">
+                                <button class="quantity-btn" id="increaseQty">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="product-actions">
+                            <button class="btn-add-to-cart" id="addToCartBtn">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="btn-wishlist" id="wishlistBtn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <!-- Product Description -->
+                <section class="product-description">
+                    <h2 class="description-title">Product Description</h2>
+                    <div class="description-text" id="productDescription"></div>
+                </section>
+
+                <!-- Product Tabs -->
+                <section class="product-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-button active" data-tab="reviews">Reviews</button>
+                        <button class="tab-button" data-tab="specifications">Specifications</button>
+                        <button class="tab-button" data-tab="shipping">Shipping & Returns</button>
+                    </div>
+
+                    <div class="tab-content active" id="reviews-tab">
+                        <div id="reviewsContainer">
+                            <!-- Reviews will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="specifications-tab">
+                        <div id="specificationsContainer">
+                            <p>Product specifications will be displayed here.</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="shipping-tab">
+                        <div id="shippingContainer">
+                            <h4>Shipping Information</h4>
+                            <ul>
+                                <li>Free shipping on orders over Rs. 10,000</li>
+                                <li>Standard delivery: 3-5 business days</li>
+                                <li>Express delivery: 1-2 business days (additional charges apply)</li>
+                            </ul>
+                            <h4>Returns & Exchanges</h4>
+                            <ul>
+                                <li>30-day return policy</li>
+                                <li>Items must be in original condition</li>
+                                <li>Free returns for defective items</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Related Products -->
+            <section class="related-products" id="relatedProducts" style="display: none;">
+                <div class="section-title">
+                    <h2>You Might Also Like</h2>
+                    <p>Similar products from our collection</p>
+                </div>
+                <div class="products-grid" id="relatedProductsGrid">
+                    <!-- Related products will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        let currentProduct = null;
+        let currentImageIndex = 0;
+        let selectedSize = null;
+        let selectedColor = null;
+
+        // Get product ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        if (!productId) {
+            showError();
+        } else {
+            loadProduct(productId);
+        }
+
+        // Load product data
+        async function loadProduct(id) {
+            try {
+                luxestep.showLoading();
+                
+                const response = await luxestep.apiRequest(`/products/id/${id}`);
+                
+                if (response.success) {
+                    currentProduct = response.product;
+                    displayProduct(currentProduct);
+                    loadRelatedProducts();
+                } else {
+                    showError();
+                }
+            } catch (error) {
+                console.error('Error loading product:', error);
+                showError();
+            } finally {
+                luxestep.hideLoading();
+            }
+        }
+
+        // Display product information
+        function displayProduct(product) {
+            // Update breadcrumb
+            document.getElementById('breadcrumbProduct').textContent = product.name;
+            
+            // Update page title
+            document.title = `${product.name} - LuxeStep`;
+            
+            // Display product images
+            displayImages(product);
+            
+            // Display product info
+            document.getElementById('productBrand').textContent = product.brand_name || 'Brand';
+            document.getElementById('productTitle').textContent = product.name;
+            
+            // Display rating
+            displayRating(product);
+            
+            // Display price
+            displayPrice(product);
+            
+            // Display stock status
+            displayStockStatus(product);
+            
+            // Display description
+            document.getElementById('productDescription').textContent = product.description || 'No description available.';
+            
+            // Setup options
+            setupProductOptions(product);
+            
+            // Setup quantity controls
+            setupQuantityControls(product);
+            
+            // Setup action buttons
+            setupActionButtons(product);
+            
+            // Show content
+            document.getElementById('loadingContainer').style.display = 'none';
+            document.getElementById('productContent').style.display = 'block';
+            
+            // Setup tabs
+            setupTabs();
+        }
+
+        // Display product images
+        function displayImages(product) {
+            const images = product.all_images || [product.primary_image || 'https://via.placeholder.com/600'];
+            
+            if (images.length > 0) {
+                // Set main image
+                const mainImg = document.getElementById('mainImageImg');
+                mainImg.src = images[0];
+                mainImg.alt = product.name;
+                
+                // Create thumbnails
+                const thumbnailsContainer = document.getElementById('imageThumbnails');
+                thumbnailsContainer.innerHTML = images.map((image, index) => `
+                    <div class="thumbnail ${index === 0 ? 'active' : ''}" onclick="changeMainImage(${index})">
+                        <img src="${image}" alt="${product.name}">
+                    </div>
+                `).join('');
+            }
+        }
+        // Change main image
+        function changeMainImage(index) {
+            const images = currentProduct.all_images || [currentProduct.primary_image];
+            if (images[index]) {
+                document.getElementById('mainImageImg').src = images[index];
+                
+                // Update active thumbnail
+                document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
+                    thumb.classList.toggle('active', i === index);
+                });
+                
+                currentImageIndex = index;
+            }
+        }
+
+        // Display rating
+        function displayRating(product) {
+            const rating = product.rating || 0;
+            const reviewCount = product.review_count || 0;
+            
+            const starsContainer = document.getElementById('ratingStars');
+            starsContainer.innerHTML = generateStars(rating);
+            
+            document.getElementById('ratingText').textContent = `(${reviewCount} reviews)`;
+        }
+
+        // Generate stars HTML
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        // Display price
+        function displayPrice(product) {
+            const priceContainer = document.getElementById('productPrice');
+            const hasDiscount = product.discount_price && product.discount_price < product.price;
+            
+            if (hasDiscount) {
+                const discountPercentage = Math.round(((product.price - product.discount_price) / product.price) * 100);
+                priceContainer.innerHTML = `
+                    <span class="current-price">Rs. ${parseFloat(product.discount_price).toFixed(2)}</span>
+                    <span class="original-price">Rs. ${parseFloat(product.price).toFixed(2)}</span>
+                    <span class="discount-badge">-${discountPercentage}%</span>
+                `;
+            } else {
+                priceContainer.innerHTML = `
+                    <span class="current-price">Rs. ${parseFloat(product.price).toFixed(2)}</span>
+                `;
+            }
+        }
+
+        // Display stock status
+        function displayStockStatus(product) {
+            const stockContainer = document.getElementById('stockStatus');
+            const stockQuantity = product.stock_quantity || 0;
+            
+            if (stockQuantity === 0) {
+                stockContainer.innerHTML = `
+                    <i class="fas fa-times-circle stock-icon out-of-stock"></i>
+                    <span class="stock-text out-of-stock">Out of Stock</span>
+                `;
+            } else if (stockQuantity < 5) {
+                stockContainer.innerHTML = `
+                    <i class="fas fa-exclamation-triangle stock-icon low-stock"></i>
+                    <span class="stock-text low-stock">Only ${stockQuantity} left in stock</span>
+                `;
+            } else {
+                stockContainer.innerHTML = `
+                    <i class="fas fa-check-circle stock-icon in-stock"></i>
+                    <span class="stock-text in-stock">In Stock (${stockQuantity} available)</span>
+                `;
+            }
+        }
+        // Setup product options (sizes and colors)
+        function setupProductOptions(product) {
+            // Setup sizes
+            if (product.sizes && product.sizes.length > 0) {
+                const sizeGroup = document.getElementById('sizeGroup');
+                const sizeOptions = document.getElementById('sizeOptions');
+                
+                sizeOptions.innerHTML = product.sizes.map(size => `
+                    <div class="size-option" onclick="selectSize('${size.size}')" data-size="${size.size}">
+                        ${size.size}
+                    </div>
+                `).join('');
+                
+                sizeGroup.style.display = 'block';
+            }
+            
+            // Setup colors
+            if (product.colors && product.colors.length > 0) {
+                const colorGroup = document.getElementById('colorGroup');
+                const colorOptions = document.getElementById('colorOptions');
+                
+                colorOptions.innerHTML = product.colors.map(color => `
+                    <div class="color-option" 
+                         onclick="selectColor('${color.color_name}')" 
+                         data-color="${color.color_name}"
+                         style="background-color: ${color.color_code};"
+                         title="${color.color_name}">
+                    </div>
+                `).join('');
+                
+                colorGroup.style.display = 'block';
+            }
+        }
+
+        // Select size
+        function selectSize(size) {
+            selectedSize = size;
+            document.querySelectorAll('.size-option').forEach(option => {
+                option.classList.toggle('selected', option.dataset.size === size);
+            });
+        }
+
+        // Select color
+        function selectColor(color) {
+            selectedColor = color;
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.toggle('selected', option.dataset.color === color);
+            });
+        }
+
+        // Setup quantity controls
+        function setupQuantityControls(product) {
+            const quantityInput = document.getElementById('quantityInput');
+            const decreaseBtn = document.getElementById('decreaseQty');
+            const increaseBtn = document.getElementById('increaseQty');
+            
+            // Set max quantity based on stock
+            const maxQuantity = Math.min(product.stock_quantity || 0, 10);
+            quantityInput.max = maxQuantity;
+            
+            decreaseBtn.addEventListener('click', () => {
+                const currentValue = parseInt(quantityInput.value);
+                if (currentValue > 1) {
+                    quantityInput.value = currentValue - 1;
+                }
+            });
+            
+            increaseBtn.addEventListener('click', () => {
+                const currentValue = parseInt(quantityInput.value);
+                if (currentValue < maxQuantity) {
+                    quantityInput.value = currentValue + 1;
+                }
+            });
+            
+            // Disable controls if out of stock
+            if (product.stock_quantity === 0) {
+                quantityInput.disabled = true;
+                decreaseBtn.disabled = true;
+                increaseBtn.disabled = true;
+            }
+        }
+        // Setup action buttons
+        function setupActionButtons(product) {
+            const addToCartBtn = document.getElementById('addToCartBtn');
+            const wishlistBtn = document.getElementById('wishlistBtn');
+            
+            // Add to cart button
+            if (product.stock_quantity === 0) {
+                addToCartBtn.disabled = true;
+                addToCartBtn.innerHTML = '<i class="fas fa-times"></i> Out of Stock';
+            } else {
+                addToCartBtn.addEventListener('click', handleAddToCart);
+            }
+            
+            // Wishlist button
+            const wishlist = JSON.parse(localStorage.getItem('luxestep_wishlist') || '[]');
+            const isInWishlist = wishlist.includes(product.id);
+            
+            if (isInWishlist) {
+                wishlistBtn.innerHTML = '<i class="fas fa-heart"></i>';
+            }
+            
+            wishlistBtn.addEventListener('click', () => {
+                luxestep.toggleWishlist(product.id, { target: wishlistBtn });
+            });
+        }
+
+        // Handle add to cart
+        async function handleAddToCart() {
+            if (!luxestep.isLoggedIn()) {
+                luxestep.showToast('Please login to add items to cart', 'error');
+                setTimeout(() => window.location.href = 'login.html', 1500);
+                return;
+            }
+
+            const quantity = parseInt(document.getElementById('quantityInput').value);
+            
+            try {
+                luxestep.showLoading();
+                
+                const response = await luxestep.apiRequest('/cart', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        productId: currentProduct.id,
+                        quantity: quantity,
+                        size: selectedSize,
+                        color: selectedColor
+                    })
+                });
+
+                if (response.success) {
+                    luxestep.showToast(`Added ${quantity} item(s) to cart!`, 'success');
+                    luxestep.updateCartBadge();
+                } else {
+                    throw new Error(response.message || 'Failed to add to cart');
+                }
+            } catch (error) {
+                luxestep.showToast(error.message || 'Failed to add to cart', 'error');
+            } finally {
+                luxestep.hideLoading();
+            }
+        }
+
+        // Setup tabs
+        function setupTabs() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.dataset.tab;
+                    
+                    // Update active button
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Update active content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === `${targetTab}-tab`) {
+                            content.classList.add('active');
+                        }
+                    });
+                    
+                    // Load tab content if needed
+                    if (targetTab === 'reviews') {
+                        loadReviews();
+                    }
+                });
+            });
+            
+            // Load initial reviews
+            loadReviews();
+        }
+        // Load product reviews
+        async function loadReviews() {
+            try {
+                const response = await luxestep.apiRequest(`/products/${currentProduct.id}/reviews`);
+                
+                const reviewsContainer = document.getElementById('reviewsContainer');
+                
+                if (response.success && response.reviews.length > 0) {
+                    reviewsContainer.innerHTML = response.reviews.map(review => `
+                        <div class="review-item" style="padding: 1rem; border-bottom: 1px solid var(--light-gray); margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <strong>${review.user_name}</strong>
+                                <div class="review-stars">${generateStars(review.rating)}</div>
+                            </div>
+                            <h4 style="margin: 0.5rem 0; color: var(--primary-purple);">${review.title}</h4>
+                            <p style="margin: 0; color: var(--medium-gray); line-height: 1.6;">${review.comment}</p>
+                            <small style="color: var(--medium-gray);">
+                                ${new Date(review.created_at).toLocaleDateString()} 
+                                ${review.is_verified_purchase ? '• Verified Purchase' : ''}
+                            </small>
+                        </div>
+                    `).join('');
+                } else {
+                    reviewsContainer.innerHTML = `
+                        <div style="text-align: center; padding: 2rem; color: var(--medium-gray);">
+                            <i class="fas fa-comment-dots" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                            <h4>No Reviews Yet</h4>
+                            <p>Be the first to review this product!</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading reviews:', error);
+                document.getElementById('reviewsContainer').innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: var(--medium-gray);">
+                        <p>Unable to load reviews at this time.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Load related products
+        async function loadRelatedProducts() {
+            try {
+                const response = await luxestep.apiRequest(`/products?category=${currentProduct.category_id}&limit=4&exclude=${currentProduct.id}`);
+                
+                if (response.success && response.products.length > 0) {
+                    const relatedGrid = document.getElementById('relatedProductsGrid');
+                    relatedGrid.className = 'products-grid';
+                    relatedGrid.innerHTML = response.products.map(product => luxestep.createProductCard(product)).join('');
+                    
+                    document.getElementById('relatedProducts').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error loading related products:', error);
+            }
+        }
+
+        // Show error state
+        function showError() {
+            document.getElementById('loadingContainer').style.display = 'none';
+            document.getElementById('errorContainer').style.display = 'block';
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update badges
+            if (luxestep.isLoggedIn()) {
+                luxestep.updateCartBadge();
+                luxestep.addAdminMenuIfNeeded();
+            }
+            luxestep.updateWishlistBadge();
+        });
+    </script>
+</body>
+</html>
